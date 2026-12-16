@@ -1,28 +1,24 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{html,js,jsx}"],
+  darkMode: "class",
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
-    screens: {
-      'sm': '425px',
-      // => @media (min-width: 426px) { ... }
-
-      'md': '768px',
-      // => @media (min-width: 768px) { ... }
-
-      'lg': '1024px',
-      // => @media (min-width: 1025px) { ... }
-
-      'xl': '1440px',
-      // => @media (min-width: 1440px) { ... }
-
-      '2xl': '2560px',
-      // => @media (min-width: 2560px) { ... }
-    },
     extend: {
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
+        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
-    }
+      colors: {
+        canvas: "var(--bg-canvas)",
+        surface: "var(--bg-surface)",
+        subtle: "var(--bg-subtle)",
+        hairline: "var(--border-hairline)",
+        ink: "var(--text-primary)",
+        muted: "var(--text-secondary)",
+        faint: "var(--text-muted)",
+        accent: "var(--accent)",
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 };

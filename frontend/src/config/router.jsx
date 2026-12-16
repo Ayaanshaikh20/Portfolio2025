@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate } from "react-router";
 import Layout from "../layout";
 import Contact from "../pages/contact";
 import AppShell from "../appShell";
@@ -14,7 +14,6 @@ const Router = () => {
           </AppShell>
         }
       />
-
       <Route
         path="/contact"
         element={
@@ -23,6 +22,7 @@ const Router = () => {
           </AppShell>
         }
       />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 };

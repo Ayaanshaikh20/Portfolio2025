@@ -1,44 +1,72 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --mouse-x: 50%;
-  --mouse-y: 50%;
+  --bg-canvas: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eeeeea;
+  --border-hairline: #e2e2dc;
+  --border-strong: #c8c8bf;
+  --text-primary: #111215;
+  --text-secondary: #43464f;
+  --text-muted: #707480;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --grid-line: rgba(17, 18, 21, 0.035);
+}
+
+.dark {
+  --bg-canvas: #0a0b0d;
+  --bg-surface: #111317;
+  --bg-subtle: #181b21;
+  --border-hairline: #22252e;
+  --border-strong: #343947;
+  --text-primary: #f2f3f5;
+  --text-secondary: #a4a9b6;
+  --text-muted: #717684;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --grid-line: rgba(255, 255, 255, 0.03);
 }
 
 @layer base {
   html {
-    font-family: "Inter", sans-serif;
-
-    font-feature-settings:
-      "ss02" 1,
-      "liga" 1,
-      "calt" 1;
-
-    font-optical-sizing: auto;
-
+    font-family: "Inter", system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
-}
 
-#cursor-glow {
-  background:
-    radial-gradient(600px at var(--mouse-x) var(--mouse-y), rgba(32, 89, 245, 0.15), transparent 80%)
-}
-
-@media (max-width: 768px) {
   body {
-    background: #0a192f;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #ffffff;
   }
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
 }
